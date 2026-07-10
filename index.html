@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Forge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <header class="app-header">
+            <div class="brand">
+                <svg class="flame-logo" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#ff5a1f" />
+                            <stop offset="55%" stop-color="#ffb300" />
+                            <stop offset="100%" stop-color="#ffe27a" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#flameGrad)" d="M24 2c2 7-4 9-4 15 0 3 2 5 4 5s4-2 4-5c3 3 5 7 5 12 0 8-6 15-14 15S5 37 5 29c0-9 6-13 9-19 1 5 3 6 4 6 2 0-1-9 6-14z" />
+                </svg>
+                <div>
+                    <h1>Habit Forge</h1>
+                    <p class="tagline">Tempa kebiasaanmu, satu hari satu langkah.</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- DASHBOARD -->
+            <section class="card dashboard">
+                <div class="ring-wrap">
+                    <svg class="progress-ring" viewBox="0 0 160 160">
+                        <defs>
+                            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff8a1f" />
+                                <stop offset="100%" stop-color="#ffd54a" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="ring-bg" cx="80" cy="80" r="70" />
+                        <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70" />
+                    </svg>
+                    <div class="ring-center">
+                        <span class="ring-percent" id="ringPercent">0%</span>
+                        <span class="ring-label">Hari ini</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="level-row">
+                        <span class="level-badge">Level <strong id="level">1</strong></span>
+                        <span class="xp-text"><span id="xp">0</span> / <span id="maxXp">100</span> XP</span>
+                    </div>
+                    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span id="totalHabits">0</span>
+                            <label>Total Habit</label>
+                        </div>
+                        <div class="stat-box">
+                            <span id="completedHabits">0</span>
+                            <label>Selesai</label>
+                        </div>
+                        <div class="stat-box">
+                            <span id="bestStreak">0</span>
+                            <label>Streak Terbaik</label>
+                        </div>
+                    </div>
+                    <p class="progress-caption" id="progressText">Belum ada habit hari ini.</p>
+                </div>
+            </section>
+
+            <!-- CALENDAR -->
+            <section class="card calendar-card">
+                <div class="calendar-header">
+                    <button id="prevMonth" class="cal-nav" aria-label="Bulan sebelumnya">&#8249;</button>
+                    <h2 id="calendarTitle">Juli 2026</h2>
+                    <button id="nextMonth" class="cal-nav" aria-label="Bulan berikutnya">&#8250;</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <div class="selected-date-row" id="selectedDateRow"></div>
+            </section>
+
+            <!-- ADD HABIT -->
+            <section class="card add-card">
+                <h2>Tambah Habit Baru</h2>
+                <div class="input-group">
+                    <input type="text" id="habitInput" placeholder="mis. Minum 2L air putih" maxlength="60">
+                    <select id="kategori">
+                        <option value="Kesehatan">🩺 Kesehatan</option>
+                        <option value="Ibadah">🕌 Ibadah</option>
+                        <option value="Olahraga">🏋️ Olahraga</option>
+                        <option value="Belajar">📚 Belajar</option>
+                        <option value="Lainnya">✨ Lainnya</option>
+                    </select>
+                </div>
+                <p class="field-label">Ulangi pada hari:</p>
+                <div class="days-picker" id="daysPicker"></div>
+                <button id="addButton">+ Tambahkan Habit</button>
+            </section>
+
+            <!-- HABIT LIST -->
+            <section class="card habits-card">
+                <div class="habits-header">
+                    <h2>Daftar Habit</h2>
+                    <div class="category-filter" id="categoryFilter"></div>
+                </div>
+                <ul id="habitList"></ul>
+                <p class="empty-state" id="emptyState">Belum ada habit. Mulai tempa kebiasaanmu hari ini!</p>
+            </section>
+
+            <!-- ACHIEVEMENTS -->
+            <section class="card achievements-card">
+                <h2>Pencapaian</h2>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p id="quote">"Kebiasaan kecil, jika konsisten, menempa hasil besar."</p>
+        </footer>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
